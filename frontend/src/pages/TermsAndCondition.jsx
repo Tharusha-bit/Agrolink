@@ -334,10 +334,6 @@ export default function TermsAndCondition() {
                 <li className="flex items-center gap-2 text-sm text-slate-700">
                   <Shield className="w-4 h-4 text-[#45B20A]" /> No Data Selling
                 </li>
-                <li className="flex items-center gap-2 text-sm text-slate-700">
-                  <Shield className="w-4 h-4 text-[#45B20A]" /> Blockchain
-                  Transparency
-                </li>
               </ul>
             </section>
 

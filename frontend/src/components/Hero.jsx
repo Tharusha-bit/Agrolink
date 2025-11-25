@@ -26,7 +26,7 @@ export default function Hero() {
         {/* Background Image with Reduced Overlay */}
         <div
           className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: "url('./background.jpg')" }}
+          style={{ backgroundImage: "url('/background.jpg')" }}
         >
           <div className="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
         </div>
@@ -49,20 +49,36 @@ export default function Hero() {
                 {/* Desktop Links (Hidden on Mobile) */}
                 <div className="hidden lg:flex items-center space-x-10 xl:space-x-14 mx-auto">
                   {["How it works", "About", "Terms & Conditions"].map(
-                    (item) => (
-                      <a
-                        key={item}
-                        href={
-                          item === "About"
-                            ? "#"
-                            : `#${item.toLowerCase().replace(/ /g, "-")}`
-                        }
-                        onClick={(e) => handleNavClick(e, item)}
-                        className="text-slate-900 hover:text-[#45B20A] font-bold text-[19px] tracking-wide transition-colors duration-200 cursor-pointer"
-                      >
-                        {item}
-                      </a>
-                    )
+                    (item) => {
+                      // 1. If the item is Terms & Conditions, return a React Router Link
+                      if (item === "Terms & Conditions") {
+                        return (
+                          <Link
+                            key={item}
+                            to="/terms"
+                            className="text-slate-900 hover:text-[#45B20A] font-bold text-[19px] tracking-wide transition-colors duration-200 cursor-pointer"
+                          >
+                            {item}
+                          </Link>
+                        );
+                      }
+
+                      // 2. Otherwise, return the standard anchor tag
+                      return (
+                        <a
+                          key={item}
+                          href={
+                            item === "About"
+                              ? "#"
+                              : `#${item.toLowerCase().replace(/ /g, "-")}`
+                          }
+                          onClick={(e) => handleNavClick(e, item)}
+                          className="text-slate-900 hover:text-[#45B20A] font-bold text-[19px] tracking-wide transition-colors duration-200 cursor-pointer"
+                        >
+                          {item}
+                        </a>
+                      );
+                    }
                   )}
                 </div>
 
@@ -96,20 +112,36 @@ export default function Hero() {
             {/* Mobile Menu Dropdown */}
             {isMobileMenuOpen && (
               <div className="absolute top-28 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 lg:hidden flex flex-col space-y-6 z-50 border border-white/50 animate-in fade-in slide-in-from-top-4 duration-200">
-                {["How it works", "About", "Terms & Conditions"].map((item) => (
-                  <a
-                    key={item}
-                    href={
-                      item === "About"
-                        ? "#"
-                        : `#${item.toLowerCase().replace(/ /g, "-")}`
-                    }
-                    onClick={(e) => handleNavClick(e, item)}
-                    className="text-2xl font-bold text-slate-900 hover:text-[#45B20A] border-b border-gray-100 pb-2 cursor-pointer"
-                  >
-                    {item}
-                  </a>
-                ))}
+                {["How it works", "About", "Terms & Conditions"].map((item) => {
+                  // 1. If the item is Terms & Conditions, return a React Router Link
+                  if (item === "Terms & Conditions") {
+                    return (
+                      <Link
+                        key={item}
+                        to="/terms"
+                        className="text-slate-900 hover:text-[#45B20A] font-bold text-[19px] tracking-wide transition-colors duration-200 cursor-pointer"
+                      >
+                        {item}
+                      </Link>
+                    );
+                  }
+
+                  // 2. Otherwise, return the standard anchor tag
+                  return (
+                    <a
+                      key={item}
+                      href={
+                        item === "About"
+                          ? "#"
+                          : `#${item.toLowerCase().replace(/ /g, "-")}`
+                      }
+                      onClick={(e) => handleNavClick(e, item)}
+                      className="text-slate-900 hover:text-[#45B20A] font-bold text-[19px] tracking-wide transition-colors duration-200 cursor-pointer"
+                    >
+                      {item}
+                    </a>
+                  );
+                })}
                 <div className="flex flex-col space-y-4 pt-4">
                   <button className="w-full flex justify-center items-center space-x-2 px-6 py-4 bg-gray-100 text-black rounded-full font-bold text-xl">
                     <Globe className="w-6 h-6" />
@@ -139,13 +171,14 @@ export default function Hero() {
                       Support farmers, earn stable returns, and grow together.
                     </p>
                   </div>
-
-                  <button className="w-max mt-10 flex items-center space-x-3 pl-8 pr-6 py-4 bg-black text-white rounded-full hover:bg-gray-900 transition-all shadow-xl group-hover:pl-10 group-hover:pr-8 duration-300">
-                    <span className="font-bold text-lg">
-                      Signup as Investor
-                    </span>
-                    <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-x-[-10px] group-hover:translate-x-0" />
-                  </button>
+                  <Link to={"/signup"}>
+                    <button className="w-max mt-10 flex items-center space-x-3 pl-8 pr-6 py-4 bg-black text-white rounded-full hover:bg-gray-900 transition-all shadow-xl group-hover:pl-10 group-hover:pr-8 duration-300">
+                      <span className="font-bold text-lg">
+                        Signup as Investor
+                      </span>
+                      <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-x-[-10px] group-hover:translate-x-0" />
+                    </button>
+                  </Link>
                 </div>
 
                 <div className="absolute -bottom-6 -right-6 w-56 sm:w-80 transition-transform duration-700 group-hover:scale-105 group-hover:rotate-3">
@@ -168,11 +201,14 @@ export default function Hero() {
                       Secure investments to power your agricultural future.
                     </p>
                   </div>
-
-                  <button className="w-max mt-10 flex items-center space-x-3 pl-8 pr-6 py-4 bg-black text-white rounded-full hover:bg-gray-900 transition-all shadow-xl group-hover:pl-10 group-hover:pr-8 duration-300">
-                    <span className="font-bold text-lg">Signup as Farmer</span>
-                    <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-x-[-10px] group-hover:translate-x-0" />
-                  </button>
+                  <Link to={"/signup"}>
+                    <button className="w-max mt-10 flex items-center space-x-3 pl-8 pr-6 py-4 bg-black text-white rounded-full hover:bg-gray-900 transition-all shadow-xl group-hover:pl-10 group-hover:pr-8 duration-300">
+                      <span className="font-bold text-lg">
+                        Signup as Farmer
+                      </span>
+                      <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-x-[-10px] group-hover:translate-x-0" />
+                    </button>
+                  </Link>
                 </div>
 
                 <div className="absolute -bottom-4 right-0 w-56 sm:w-80 transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-3">
